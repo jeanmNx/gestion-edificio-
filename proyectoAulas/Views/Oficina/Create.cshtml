@@ -1,0 +1,173 @@
+﻿@model proyectoAulas.Models.Oficina
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Crear Oficina</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a, #1b263b);
+            color: #fff;
+            margin: 0;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: #e0e1dd;
+            animation: slideDown 1s ease-in-out;
+        }
+
+        .form-container {
+            width: 60%;
+            margin: 0 auto;
+            background: #1e2d44;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            animation: fadeUp 1.2s ease-in-out;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #e0e1dd;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            background: #2c3e50;
+            color: #fff;
+        }
+
+            input[type="text"]:focus, input[type="number"]:focus {
+                background: #34495e;
+                border: 1px solid #61a5c2;
+            }
+
+        .text-danger {
+            color: #ff6b6b;
+            font-size: 13px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            font-size: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: #61a5c2;
+            color: #fff;
+        }
+
+            .btn-primary:hover {
+                background-color: #468faf;
+                transform: scale(1.05);
+            }
+
+        .btn-secondary {
+            background-color: #e0e1dd;
+            color: #1a2a40;
+        }
+
+            .btn-secondary:hover {
+                background-color: #c9c9c9;
+                transform: scale(1.05);
+            }
+
+        /* Animaciones */
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @@keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @@keyframes fadeUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>➕ Crear Nueva Oficina</h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.CodigoOficina)
+                @Html.EditorFor(model => model.CodigoOficina, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.CodigoOficina, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Nombre)
+                @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Piso)
+                @Html.EditorFor(model => model.Piso, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                @Html.ValidationMessageFor(model => model.Piso, "", new { @class = "text-danger" })
+            </div>
+
+            <div style="text-align:center; margin-top:20px;">
+                <input type="submit" value="💾 Guardar" class="btn btn-primary" />
+                @Html.ActionLink("⬅ Volver al listado", "Index", null, new { @class = "btn btn-secondary" })
+            </div>
+        }
+    </div>
+</body>
+</html>

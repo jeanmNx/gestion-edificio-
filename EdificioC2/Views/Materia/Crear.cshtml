@@ -1,0 +1,70 @@
+﻿@model EdificioC2.Models.Materia
+
+@{
+    ViewBag.Title = "Registrar Nueva Materia";
+    // Si quieres que esta página use el diseño principal de tu sitio (menú, pie de página, etc.),
+    // puedes eliminar la siguiente línea o asegurarte de que apunte a tu archivo de Layout.
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow rounded-3">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">@ViewBag.Title</h3>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("Crear", "Materia", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <h5 class="card-title">Ingrese los datos de la materia</h5>
+                <hr />
+
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.Nombre, new { @class = "form-label fw-bold" })
+                    @Html.TextBoxFor(model => model.Nombre, new { @class = "form-control", placeholder = "Nombre de la materia" })
+                    @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.Descripcion, new { @class = "form-label fw-bold" })
+                    @Html.TextAreaFor(model => model.Descripcion, new { @class = "form-control", rows = 3, placeholder = "Descripción breve" })
+                    @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.Creditos, new { @class = "form-label fw-bold" })
+                    @Html.TextBoxFor(model => model.Creditos, new { @class = "form-control", type = "number", min = "1", placeholder = "Número de créditos" })
+                    @Html.ValidationMessageFor(model => model.Creditos, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.Ciclo, new { @class = "form-label fw-bold" })
+                    @Html.TextBoxFor(model => model.Ciclo, new { @class = "form-control", type = "number", min = "1", placeholder = "Número de ciclo" })
+                    @Html.ValidationMessageFor(model => model.Ciclo, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.CarreraId, new { @class = "form-label fw-bold" })
+                    @Html.DropDownListFor(model => model.CarreraId, (IEnumerable<SelectListItem>)ViewBag.Carreras, "Seleccione una carrera", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(model => model.CarreraId, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="@Url.Action("Index", "Materia")" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left-circle"></i> Volver a la lista
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Crear Materia
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}}

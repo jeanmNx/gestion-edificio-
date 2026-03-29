@@ -1,0 +1,173 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title - Mi Aplicación</title>
+
+    <!-- CDN para íconos de Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* --- ESTILO GENERAL Y DE LAYOUT --- */
+        html {
+            box-sizing: border-box;
+        }
+
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a, #1b263b);
+            color: #fff;
+            margin: 0;
+            padding-top: 160px;
+        }
+
+        .main-header {
+            background-color: #1e2d44;
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+            .main-header .logo {
+                color: #e0e1dd;
+                font-size: 24px;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+        /* --- SECCIÓN DE NAVEGACIÓN --- */
+        .page-navigation {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            padding: 30px 0;
+            background: rgba(13, 27, 42, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+            .page-navigation ul {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 25px;
+                width: 90%;
+                max-width: 1200px;
+            }
+
+        /* --- BOTONES DEL MENÚ --- */
+        .btn-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 22px;
+            font-size: 20px;
+            border-radius: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: none;
+            text-align: center;
+        }
+
+            .btn-nav i {
+                font-size: 22px;
+            }
+
+            .btn-nav:hover {
+                background: linear-gradient(135deg, #3498db, #8e44ad);
+                transform: translateY(-5px) scale(1.07);
+                box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+            }
+
+        /* --- USER INFO --- */
+        .user-info {
+            display: flex;
+            align-items: center;
+            color: #adb5bd;
+        }
+
+            .user-info .welcome-msg {
+                margin-right: 20px;
+            }
+
+        .btn-logout {
+            background-color: #e63946;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+            .btn-logout:hover {
+                background-color: #d00000;
+                transform: scale(1.05);
+            }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <a href="@Url.Action("Index", "Home")" class="logo">🏢 Mi Aplicación</a>
+        <div class="user-info">
+            @if (User.Identity.IsAuthenticated)
+            {
+                var rol = ((System.Web.Security.FormsIdentity)User.Identity).Ticket.UserData;
+                <span class="welcome-msg">Bienvenido, @User.Identity.Name (@rol)</span>
+                <!-- Al cerrar sesión, redirige al Login -->
+                <a href="@Url.Action("Login", "Account")" class="btn-logout">Cerrar Sesión</a>
+            }
+            else
+            {
+                @Html.ActionLink("Iniciar Sesión", "Login", "Account", null, new { @class = "btn btn-info" })
+            }
+        </div>
+    </header>
+
+    <div class="page-navigation">
+        @if (User.Identity.IsAuthenticated)
+        {
+            <nav>
+                <ul>
+                    <li>@Html.ActionLink(" Aula", "Index", "Aula", null, new { @class = "btn-nav fa-solid fa-school" })</li>
+                    <li>@Html.ActionLink(" Carrera", "Index", "Carrera", null, new { @class = "btn-nav fa-solid fa-graduation-cap" })</li>
+                    <li>@Html.ActionLink(" Docente", "Index", "Docente", null, new { @class = "btn-nav fa-solid fa-chalkboard-user" })</li>
+                    <li>@Html.ActionLink(" Horario", "Index", "Horario", null, new { @class = "btn-nav fa-solid fa-calendar-days" })</li>
+                    <li>@Html.ActionLink(" Materia", "Index", "Materia", null, new { @class = "btn-nav fa-solid fa-book" })</li>
+                    <li>@Html.ActionLink(" Oficina", "Index", "Oficina", null, new { @class = "btn-nav fa-solid fa-building" })</li>
+                    <li>@Html.ActionLink(" Analisis ", "Analisis", "Horario", null, new { @class = "btn-nav fa-solid fa-chart-column" })</li>
+
+                </ul>
+            </nav>
+        }
+    </div>
+</body>
+</html>

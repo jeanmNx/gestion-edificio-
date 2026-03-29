@@ -1,0 +1,208 @@
+﻿@model IEnumerable<EdificioC2.Models.Docente>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Listado de Docentes</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a, #1b263b);
+            color: #fff;
+            margin: 0;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: #e0e1dd;
+            animation: slideDown 1s ease-in-out;
+        }
+
+        .table-container {
+            margin: 0 auto;
+            width: 90%;
+            background: #1e2d44;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            animation: fadeUp 1.2s ease-in-out;
+            position: relative;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            animation: fadeUp 1.5s ease-in-out;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #0d1b2a;
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #2c3e50;
+        }
+
+        tr:nth-child(odd) {
+            background-color: #34495e;
+        }
+
+        tr:hover {
+            background-color: #3d5a80;
+            transition: background 0.3s ease;
+        }
+
+        /* Correos resaltados */
+        .email-cell {
+            color: #61a5c2;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .email-cell:hover {
+            text-decoration: underline;
+        }
+
+        /* Botones generales */
+        .btn {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 2px;
+            font-size: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-light {
+            background-color: #e0e1dd;
+            color: #1a2a40;
+        }
+
+        .btn-light:hover {
+            background-color: #c9c9c9;
+            transform: scale(1.05);
+        }
+
+        .btn-info {
+            background-color: #61a5c2;
+            color: #fff;
+        }
+
+        .btn-info:hover {
+            background-color: #468faf;
+            transform: scale(1.05);
+        }
+
+        .btn-danger {
+            background-color: #e63946;
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background-color: #d62828;
+            transform: scale(1.05);
+        }
+
+        /* Botón Home */
+        .btn-home {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            background-color: #61a5c2;
+            color: #fff;
+            padding: 10px 16px;
+            font-size: 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .btn-home:hover {
+            background-color: #468faf;
+            transform: scale(1.05);
+        }
+
+        /* Animaciones */
+        @@keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @@keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @@keyframes fadeUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="table-container">
+
+        <!-- Botón Home agregado aquí -->
+        @Html.ActionLink("🏠 Home", "Index", "Home", null, new { @class = "btn-home" })
+
+        <h2>👨‍🏫 Listado de Docentes</h2>
+
+        <p style="text-align:center;">
+            @Html.ActionLink("➕ Crear Nuevo", "Crear", null, new { @class = "btn btn-info" })
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.DocentesId)</th>
+                    <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                    <th>@Html.DisplayNameFor(model => model.Correo)</th>
+                    <th>@Html.DisplayNameFor(model => model.Facultad)</th>
+                    <th>@Html.DisplayNameFor(model => model.CodigoAula)</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.DocentesId)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                        <td class="email-cell">@Html.DisplayFor(modelItem => item.Correo)</td> <!-- 📧 resaltado -->
+                        <td>@Html.DisplayFor(modelItem => item.Facultad)</td>
+                        <td>@Html.DisplayFor(modelItem => item.CodigoAula)</td>
+                        <td>
+                            @Html.ActionLink("✏ Editar", "Editar", new { id = item.DocentesId }, new { @class = "btn btn-light" })
+                            @Html.ActionLink("📄 Detalles", "Details", new { id = item.DocentesId }, new { @class = "btn btn-info" })
+                            @Html.ActionLink("🗑 Eliminar", "Eliminar", new { id = item.DocentesId }, new { @class = "btn btn-danger" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

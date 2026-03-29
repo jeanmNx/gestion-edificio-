@@ -1,0 +1,193 @@
+﻿@model EdificioC2.Models.Horario
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Eliminar Horario</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a, #1b263b);
+            color: #fff;
+            margin: 0;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2, h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #e0e1dd;
+        }
+
+        h3 {
+            color: #ff6b6b;
+            animation: pulse 1.5s infinite;
+        }
+
+        .delete-container {
+            margin: 0 auto;
+            width: 70%;
+            background: #1e2d44;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            animation: fadeUp 1.2s ease-in-out;
+        }
+
+        dl {
+            margin: 0;
+        }
+
+        dt {
+            font-weight: bold;
+            margin-top: 12px;
+            color: #a8dadc;
+        }
+
+        dd {
+            margin-left: 0;
+            margin-bottom: 8px;
+            padding: 8px;
+            background-color: #2c3e50;
+            border-radius: 6px;
+        }
+
+        .form-actions {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            margin: 5px;
+            font-size: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            background-color: #e63946;
+            color: #fff;
+        }
+
+            .btn-danger:hover {
+                background-color: #b71c1c;
+                transform: scale(1.05);
+            }
+
+        .btn-light {
+            background-color: #e0e1dd;
+            color: #1a2a40;
+        }
+
+            .btn-light:hover {
+                background-color: #c9c9c9;
+                transform: scale(1.05);
+            }
+
+        /* Animaciones */
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @@keyframes fadeUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @@keyframes pulse {
+            0% {
+                color: #ff6b6b;
+            }
+
+            50% {
+                color: #ffb3b3;
+            }
+
+            100% {
+                color: #ff6b6b;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="delete-container">
+        <h3>⚠ ¿Estás seguro que deseas eliminar este Horario?</h3>
+        <h4 style="text-align:center;">Detalle del Horario</h4>
+        <hr />
+
+        <dl>
+            <dt>@Html.DisplayNameFor(model => model.DocentesId)</dt>
+            <dd>@Html.DisplayFor(model => model.DocentesId)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.MateriaId)</dt>
+            <dd>@Html.DisplayFor(model => model.MateriaId)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.CarreraId)</dt>
+            <dd>@Html.DisplayFor(model => model.CarreraId)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.IdAula)</dt>
+            <dd>@Html.DisplayFor(model => model.IdAula)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.IdOficina)</dt>
+            <dd>@Html.DisplayFor(model => model.IdOficina)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Fecha)</dt>
+            <dd>@Html.DisplayFor(model => model.Fecha)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.DiaSemana)</dt>
+            <dd>@Html.DisplayFor(model => model.DiaSemana)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.HoraInicio)</dt>
+            <dd>@Html.DisplayFor(model => model.HoraInicio)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.HoraFin)</dt>
+            <dd>@Html.DisplayFor(model => model.HoraFin)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.TipoEvento)</dt>
+            <dd>@Html.DisplayFor(model => model.TipoEvento)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Seccion)</dt>
+            <dd>@Html.DisplayFor(model => model.Seccion)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Observaciones)</dt>
+            <dd>@Html.DisplayFor(model => model.Observaciones)</dd>
+        </dl>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-actions">
+                <input type="submit" value="🗑 Eliminar" class="btn btn-danger" />
+                @Html.ActionLink("⬅ Volver al Listado", "Index", null, new { @class = "btn btn-light" })
+            </div>
+        }
+    </div>
+</body>
+</html>
+

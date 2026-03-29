@@ -1,0 +1,160 @@
+﻿@model EdificioC2.Models.Docente
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Detalles Docente</title>
+    <style>
+        /* Estilo general */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a, #1b263b);
+            color: #fff;
+            margin: 0;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: #e0e1dd;
+            animation: slideDown 1s ease-in-out;
+        }
+
+        /* Contenedor detalles */
+        .details-container {
+            margin: 0 auto;
+            width: 60%;
+            background: #1e2d44;
+            padding: 25px 30px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            animation: fadeUp 1.2s ease-in-out;
+        }
+
+        dl {
+            margin: 0;
+            padding: 0;
+        }
+
+        dt {
+            font-weight: bold;
+            margin-top: 15px;
+            color: #61a5c2;
+        }
+
+        dd {
+            margin-left: 0;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #34495e;
+            border-radius: 8px;
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            margin: 10px 5px 0;
+            font-size: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-info {
+            background-color: #61a5c2;
+            color: #fff;
+        }
+
+            .btn-info:hover {
+                background-color: #468faf;
+                transform: scale(1.05);
+            }
+
+        .btn-light {
+            background-color: #e0e1dd;
+            color: #1a2a40;
+        }
+
+            .btn-light:hover {
+                background-color: #c9c9c9;
+                transform: scale(1.05);
+            }
+
+        /* Animaciones */
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @@keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @@keyframes fadeUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="details-container">
+        <h2>📄 Detalles del Docente</h2>
+
+        <dl>
+
+
+            <dt>@Html.DisplayNameFor(model => model.DocentesId)</dt>
+            <dd>@Html.DisplayFor(model => model.DocentesId)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Nombre)</dt>
+            <dd>@Html.DisplayFor(model => model.Nombre)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Correo)</dt>
+            <dd>@Html.DisplayFor(model => model.Correo)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Facultad)</dt>
+            <dd>@Html.DisplayFor(model => model.Facultad)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.CodigoAula)</dt>
+            <dd>@Html.DisplayFor(model => model.CodigoAula)</dd>
+        </dl>
+
+        <div style="text-align:center;">
+            @Html.ActionLink("✏ Editar", "Edit", new { id = Model.DocenteId }, new { @class = "btn btn-info" })
+            @Html.ActionLink("⬅ Volver al Listado", "Index", null, new { @class = "btn btn-light" })
+        </div>
+    </div>
+</body>
+</html>

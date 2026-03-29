@@ -1,0 +1,205 @@
+﻿@model IEnumerable<EdificioC2.Models.Materia>
+
+@{
+    ViewBag.Title = "Lista de Materias";
+    // Si quieres usar el diseño principal de tu sitio, puedes cambiar o quitar la siguiente línea.
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a, #1b263b);
+            color: #fff;
+            margin: 0;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+            color: #e0e1dd;
+            animation: slideDown 1s ease-in-out;
+        }
+
+        h4 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: normal;
+            color: #a9bcd0;
+        }
+
+        .table-container {
+            margin: 0 auto;
+            width: 90%;
+            background: #1e2d44;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            animation: fadeUp 1.2s ease-in-out;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            animation: fadeUp 1.5s ease-in-out;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #2c3e50;
+        }
+
+        th {
+            background-color: #0d1b2a;
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) { background-color: #2c3e50; }
+        tr:nth-child(odd)  { background-color: #34495e; }
+
+        tr:hover {
+            background-color: #3d5a80;
+            transition: background 0.3s ease;
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            margin: 2px;
+            font-size: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-info {
+            background-color: #61a5c2;
+            color: #fff;
+        }
+        .btn-info:hover {
+            background-color: #468faf;
+            transform: scale(1.05);
+        }
+
+        .btn-light {
+            background-color: #e0e1dd;
+            color: #1a2a40;
+        }
+        .btn-light:hover {
+            background-color: #c9c9c9;
+            transform: scale(1.05);
+        }
+
+        .btn-danger {
+            background-color: #e63946;
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background-color: #d62828;
+            transform: scale(1.05);
+        }
+
+        /* Acciones en flex */
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Alertas */
+        .alert {
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin: 15px auto;
+            width: 80%;
+            font-weight: 500;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .alert-danger {
+            background-color: #e63946;
+            color: #fff;
+        }
+
+        /* Animaciones */
+        @@keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @@keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @@keyframes fadeUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="table-container">
+        <h2>📚 Lista de Materias</h2>
+        <h4>Gestión de asignaturas registradas en el sistema</h4>
+
+        <p style="text-align:center;">
+            @Html.ActionLink("➕ Registrar Nueva Materia", "Crear", null, new { @class = "btn btn-info" })
+        </p>
+
+        <p style="text-align:center;">
+            @Html.ActionLink("🏠 Home", "Index", "Home", null, new { @class = "btn btn-light" })
+        </p>
+
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        <table>
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                    <th>@Html.DisplayNameFor(model => model.Descripcion)</th>
+                    <th>@Html.DisplayNameFor(model => model.Creditos)</th>
+                    <th>@Html.DisplayNameFor(model => model.Ciclo)</th>
+                    <th>@Html.DisplayNameFor(model => model.NombreCarrera)</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Creditos)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Ciclo)</td>
+                        <td>@Html.DisplayFor(modelItem => item.NombreCarrera)</td>
+                        <td class="actions">
+                            @Html.ActionLink("✏ Editar", "Editar", new { id = item.MateriaId }, new { @class = "btn btn-light" })
+                            @Html.ActionLink("🗑 Eliminar", "Eliminar", new { id = item.MateriaId }, new { @class = "btn btn-danger" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

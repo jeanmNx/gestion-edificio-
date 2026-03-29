@@ -1,0 +1,295 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title - Mi Aplicación</title>
+    <style>
+        /* --- ESTILO GENERAL Y DE LAYOUT --- */
+        html {
+            box-sizing: border-box;
+        }
+
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a, #1b263b);
+            color: #fff;
+            margin: 0;
+            /* CAMBIO: AUMENTAMOS UN POCO MÁS EL PADDING PARA LOS BOTONES MÁS GRANDES */
+            padding-top: 160px;
+        }
+
+        .main-header {
+            background-color: #1e2d44;
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+            .main-header .logo {
+                color: #e0e1dd;
+                font-size: 24px;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+        /* --- SECCIÓN DE NAVEGACIÓN --- */
+        .page-navigation {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            padding: 20px 0; /* Aumentamos el padding vertical para más espacio */
+            background: rgba(13, 27, 42, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+            /* CAMBIO: USAMOS FLEXBOX PARA UN CENTRADO PERFECTO */
+            display: flex;
+            justify-content: center;
+        }
+
+            .page-navigation ul {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                display: flex; /* Mantenemos flex para alinear los <li> */
+            }
+
+            /* CAMBIO: HACEMOS LOS BOTONES MÁS GRANDES */
+            .page-navigation a {
+                display: inline-block;
+                padding: 15px 30px; /* Más padding para hacerlos más grandes */
+                margin: 0 15px; /* Más margen para separarlos */
+                font-size: 18px; /* Fuente más grande */
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: bold;
+                transition: all 0.3s ease;
+                cursor: pointer;
+                background-color: #61a5c2;
+                color: #fff;
+                border: 1px solid transparent;
+            }
+
+                .page-navigation a:hover {
+                    background-color: #468faf;
+                    transform: translateY(-3px) scale(1.05);
+                    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+                }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            color: #adb5bd;
+        }
+
+            .user-info .welcome-msg {
+                margin-right: 20px;
+            }
+
+        main {
+            padding: 40px 20px;
+        }
+
+        /* --- ESTILOS DE COMPONENTES (Sin cambios aquí) --- */
+        .table-container, .details-container, .form-container {
+            margin: 0 auto;
+            width: 85%;
+            background: #1e2d44;
+            padding: 30px 40px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            animation: fadeUp 1.2s ease-in-out;
+        }
+
+        .details-container, .form-container {
+            max-width: 700px;
+        }
+
+        .table-container {
+            max-width: 1200px;
+        }
+
+        h2, h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: #e0e1dd;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #34495e;
+            margin: 20px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .control-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e0e1dd;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #2c3e50;
+            border: 1px solid #34495e;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            box-sizing: border-box;
+        }
+
+            .form-control:focus {
+                outline: none;
+                border-color: #61a5c2;
+                box-shadow: 0 0 8px rgba(97, 165, 194, 0.5);
+            }
+
+        .text-danger {
+            color: #e63946;
+            font-size: 13px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .action-links {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-light {
+            background-color: #e0e1dd;
+            color: #1a2a40;
+        }
+
+            .btn-light:hover {
+                background-color: #c9c9c9;
+                transform: scale(1.05);
+            }
+
+        .btn-info {
+            background-color: #61a5c2;
+            color: #fff;
+        }
+
+            .btn-info:hover {
+                background-color: #468faf;
+                transform: scale(1.05);
+            }
+
+        .btn-danger {
+            background-color: #e63946;
+            color: #fff;
+        }
+
+            .btn-danger:hover {
+                background-color: #d00000;
+                transform: scale(1.05);
+            }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @@keyframes fadeUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <a href="@Url.Action("Index", "Home")" class="logo">🏢 Mi Aplicación</a>
+        <div class="user-info">
+            @if (User.Identity.IsAuthenticated)
+            {
+                var rol = ((System.Web.Security.FormsIdentity)User.Identity).Ticket.UserData;
+                <span class="welcome-msg">Bienvenido, @User.Identity.Name (@rol)</span>
+                @Html.ActionLink("Cerrar Sesión", "Logout", "Account", null, new { @class = "btn btn-light" })
+            }
+            else
+            {
+                @Html.ActionLink("Iniciar Sesión", "Login", "Account", null, new { @class = "btn btn-info" })
+            }
+        </div>
+    </header>
+
+    <div class="page-navigation">
+        @if (User.Identity.IsAuthenticated)
+        {
+            var rol = ((System.Web.Security.FormsIdentity)User.Identity).Ticket.UserData;
+            <nav>
+                <ul>
+                    @if (rol == "Admin")
+                    {
+                        <li>@Html.ActionLink("Aulas", "Index", "Aula")</li>
+                        <li>@Html.ActionLink("Docentes", "Index", "Docente")</li>
+                        <li>@Html.ActionLink("Materias", "Index", "Materia")</li>
+                        <li>@Html.ActionLink("Horarios", "Index", "Horario")</li>
+                    }
+                    else
+                    {
+                        <li>@Html.ActionLink("Ver Aulas", "Index", "Aula")</li>
+                        <li>@Html.ActionLink("Ver Docentes", "Index", "Docente")</li>
+                        <li>@Html.ActionLink("Ver Materias", "Index", "Materia")</li>
+                        <li>@Html.ActionLink("Ver Horarios", "Index", "Horario")</li>
+                    }
+                </ul>
+            </nav>
+        }
+    </div>
+
+  
+</body>
+</html></html>

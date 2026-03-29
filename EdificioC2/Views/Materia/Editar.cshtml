@@ -1,0 +1,176 @@
+﻿@model EdificioC2.Models.Materia
+
+@{
+    ViewBag.Title = "Editar Materia";
+}
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a, #1b263b);
+            color: #fff;
+            margin: 0;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #e0e1dd;
+            animation: slideDown 1s ease-in-out;
+        }
+
+        h4 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: normal;
+            color: #a9bcd0;
+        }
+
+        .form-container {
+            margin: 0 auto;
+            width: 70%;
+            background: #1e2d44;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            animation: fadeUp 1.2s ease-in-out;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: #e0e1dd;
+        }
+
+        .form-control {
+            background-color: #2c3e50;
+            border: 1px solid #3d5a80;
+            color: #fff;
+            border-radius: 8px;
+            padding: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #61a5c2;
+            box-shadow: 0 0 6px #61a5c2;
+        }
+
+        .text-danger {
+            color: #e63946 !important;
+            font-size: 13px;
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            margin: 5px;
+            font-size: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-info {
+            background-color: #61a5c2;
+            color: #fff;
+        }
+        .btn-info:hover {
+            background-color: #468faf;
+            transform: scale(1.05);
+        }
+
+        .btn-light {
+            background-color: #e0e1dd;
+            color: #1a2a40;
+        }
+        .btn-light:hover {
+            background-color: #c9c9c9;
+            transform: scale(1.05);
+        }
+
+        /* Animaciones */
+        @@keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @@keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @@keyframes fadeUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>@ViewBag.Title</h2>
+        <h4>✏ Modifica los datos de la materia</h4>
+
+        @using (Html.BeginForm("Editar", "Materia", FormMethod.Post, new { @class = "form-horizontal" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(model => model.MateriaId)
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Nombre)
+                @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Descripcion)
+                @Html.EditorFor(model => model.Descripcion, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Creditos)
+                @Html.EditorFor(model => model.Creditos, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                @Html.ValidationMessageFor(model => model.Creditos, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Ciclo)
+                @Html.EditorFor(model => model.Ciclo, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                @Html.ValidationMessageFor(model => model.Ciclo, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.CarreraId)
+                @Html.DropDownListFor(model => model.CarreraId, (IEnumerable<SelectListItem>)ViewBag.Carreras, "Seleccione una Carrera", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.CarreraId, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group" style="text-align:center;">
+                <input type="submit" value="💾 Guardar Cambios" class="btn btn-info" />
+                @Html.ActionLink("↩ Cancelar", "Index", null, new { @class = "btn btn-light" })
+            </div>
+        }
+    </div>
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+    }
+</body>
+</html>

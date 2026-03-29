@@ -1,0 +1,162 @@
+﻿@model EdificioC2.Models.Docente
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Eliminar Docente</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a, #1b263b);
+            color: #fff;
+            margin: 0;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2, h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #e0e1dd;
+            animation: slideDown 1s ease-in-out;
+        }
+
+        .delete-container {
+            margin: 0 auto;
+            width: 60%;
+            background: #1e2d44;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            animation: fadeUp 1.2s ease-in-out;
+        }
+
+        dl {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            row-gap: 12px;
+            column-gap: 10px;
+        }
+
+        dt {
+            font-weight: bold;
+            color: #a9bcd0;
+        }
+
+        dd {
+            margin: 0;
+            padding: 5px 10px;
+            background-color: #2c3e50;
+            border-radius: 8px;
+        }
+
+        /* Botones */
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            margin: 6px 4px;
+            font-size: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            background-color: #e63946;
+            color: #fff;
+        }
+
+            .btn-danger:hover {
+                background-color: #d62828;
+                transform: scale(1.05);
+            }
+
+        .btn-light {
+            background-color: #e0e1dd;
+            color: #1a2a40;
+        }
+
+            .btn-light:hover {
+                background-color: #c9c9c9;
+                transform: scale(1.05);
+            }
+
+        /* Animaciones */
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @@keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @@keyframes fadeUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="delete-container">
+        <h2>🗑 Eliminar Docente</h2>
+        <h3>¿Estás seguro que deseas eliminar este registro?</h3>
+        <hr />
+
+        <dl>
+
+
+            <dt>@Html.DisplayNameFor(model => model.DocentesId)</dt>
+            <dd>@Html.DisplayFor(model => model.DocentesId)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Nombre)</dt>
+            <dd>@Html.DisplayFor(model => model.Nombre)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Correo)</dt>
+            <dd>@Html.DisplayFor(model => model.Correo)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Facultad)</dt>
+            <dd>@Html.DisplayFor(model => model.Facultad)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.CodigoAula)</dt>
+            <dd>@Html.DisplayFor(model => model.CodigoAula)</dd>
+        </dl>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <p style="text-align:center; margin-top:20px;">
+                <input type="submit" value="🗑 Eliminar" class="btn btn-danger" />
+                @Html.ActionLink("⬅ Volver al Listado", "Index", null, new { @class = "btn btn-light" })
+            </p>
+        }
+    </div>
+</body>
+</html>
